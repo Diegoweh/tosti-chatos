@@ -6,13 +6,13 @@ import { SITE_URL, site } from "./lib/site";
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
-  weight: ["500", "700", "800", "900"],
+  weight: ["500", "600", "700"],
 });
 
 const roboto = Roboto({
   variable: "--font-roboto",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
+  weight: ["400", "500", "700"],
 });
 
 export const metadata: Metadata = {
@@ -27,7 +27,6 @@ export const metadata: Metadata = {
     "elotes preparados",
     "Tostichatos",
     "antojitos Mazatlán",
-    "elotes a domicilio Mazatlán",
     "carrito de elotes para eventos",
   ],
   alternates: { canonical: "/" },
@@ -49,8 +48,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0907",
-  colorScheme: "dark",
+  themeColor: "#faf8f4",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

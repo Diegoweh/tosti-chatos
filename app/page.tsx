@@ -2,69 +2,61 @@ import Image from "next/image";
 import Navbar from "./components/Navbar";
 import Reveal from "./components/Reveal";
 import Branches from "./components/Branches";
+import EventForm from "./components/EventForm";
 import ScrollSequence from "./components/ScrollSequence";
 import frames from "../public/frames/tosti/manifest.json";
 import { SITE_URL, site } from "./lib/site";
 
-const WHATSAPP_DELIVERY = "https://wa.me/526692351109";
 const WHATSAPP_EVENTS = "https://wa.me/5216692121932";
 const INSTAGRAM = "https://www.instagram.com/tostichatos.mzt";
 const FACEBOOK = "https://www.facebook.com/TostiChatosMzt";
 
-const marqueeWords = ["Tostielotes", "Elotes", "Esquites", "Bien preparados", "Hechos al momento", "Mazatlán"];
-
-const antojos = [
-  { src: "/images/tosti.jpeg", title: "Tostielote clásico", tag: "El favorito", span: "md:row-span-2" },
-  { src: "/images/tosti-2.jpeg", title: "Bañado en queso", tag: "Cremoso", span: "" },
-  { src: "/images/tosti-6.jpg", title: "Directo en la bolsa", tag: "Para llevar", span: "" },
-  { src: "/images/tosti-3.jpeg", title: "Bien preparado", tag: "Con todo", span: "" },
-  { src: "/images/tosti-4.jpg", title: "Hecho al momento", tag: "Fresco", span: "" },
+const menu = [
+  { src: "/images/tosti.jpeg", title: "Tosti Ramen", text: "Preparado con salsas de la casa.", big: true },
+  { src: "/images/tosti-2.jpeg", title: "Charola", text: "Bañada en queso amarillo, para compartir.", big: true },
+  { src: "/images/tosti-6.jpg", title: "Tostielotes", text: "Elote y tostitos directo en la bolsa.", big: false },
+  { src: "/images/tosti-3.jpeg", title: "Chelote", text: "Elote preparado en vaso, capa por capa.", big: false },
+  { src: "/images/tosti-4.jpg", title: "Hecho al momento", text: "Elote fresco, recién desgranado.", big: false },
 ];
 
-const stats = [
-  { value: "19", label: "Sucursales en Mazatlán" },
-  { value: "100%", label: "Elote fresco" },
-  { value: <CornIcon className="h-8 w-8" />, label: "Sabor que enchila" },
+const eventRules = [
+  "Eventos de 50 a 90 piezas duran 2 horas; de 100 piezas en adelante, 3 horas.",
+  "Eventos después de las 8:00 p.m. duran 2 horas.",
+  "El horario más tarde de servicio es de 9:00 a 11:00 p.m.",
+  "Los domingos no laboramos en eventos.",
+  "Cambios y cancelaciones con mínimo 15 días de anticipación; si no, el depósito no se reembolsa.",
 ];
 
-function CornIcon({ className = "h-6 w-6" }: { className?: string }) {
+const facts = [
+  { value: "19", label: "sucursales en Mazatlán" },
+  { value: "Lun – Sáb", label: "4:30 – 9:30 p.m." },
+  { value: "Eventos", label: "bodas, fiestas y empresas" },
+];
+
+function Icon({ name, className = "h-4 w-4" }: { name: "whatsapp" | "arrow"; className?: string }) {
+  if (name === "whatsapp") {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden>
+        <path
+          fill="currentColor"
+          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .95-2.28.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.32Z"
+        />
+      </svg>
+    );
+  }
   return (
-    <span
-      aria-hidden
-      className={`inline-block shrink-0 bg-current ${className}`}
-      style={{
-        mask: "url(/icons/corn-svgrepo-com.svg) center / contain no-repeat",
-        WebkitMask: "url(/icons/corn-svgrepo-com.svg) center / contain no-repeat",
-      }}
-    />
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
   );
 }
 
-function Icon({ name, className = "h-5 w-5" }: { name: "whatsapp" | "instagram" | "facebook" | "phone" | "pin"; className?: string }) {
-  const paths: Record<string, React.ReactNode> = {
-    whatsapp: (
-      <path fill="currentColor" stroke="none" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.83 0-1.34.7-2 .95-2.28.25-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.32Z" />
-    ),
-    instagram: (
-      <>
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
-      </>
-    ),
-    facebook: <path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15V3Z" />,
-    phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />,
-    pin: (
-      <>
-        <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" />
-        <circle cx="12" cy="9.5" r="2.5" />
-      </>
-    ),
-  };
+function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      {paths[name]}
-    </svg>
+    <p className={`flex items-center gap-3 text-xs font-medium uppercase tracking-[0.18em] text-muted ${className}`}>
+      <span aria-hidden className="h-px w-6 bg-corn-strong" />
+      {children}
+    </p>
   );
 }
 
@@ -96,9 +88,7 @@ const jsonLd = {
     },
   ],
   contactPoint: [
-    { "@type": "ContactPoint", telephone: site.phoneEvents, contactType: "reservations", areaServed: "MX", availableLanguage: "es" },
-    { "@type": "ContactPoint", telephone: site.phoneDelivery, contactType: "customer service", areaServed: "MX", availableLanguage: "es" },
-  ],
+    { "@type": "ContactPoint", telephone: site.phoneEvents, contactType: "reservations", areaServed: "MX", availableLanguage: "es" },  ],
   sameAs: [site.instagram, site.facebook],
 };
 
@@ -113,152 +103,101 @@ export default function Home() {
 
       <main className="overflow-x-clip">
         {/* HERO */}
-        <section id="inicio" className="grain relative flex min-h-svh items-center pt-28 pb-16">
-          <div className="pointer-events-none absolute inset-0 -z-0">
-            <div className="animate-blob absolute -left-32 top-20 h-96 w-96 rounded-full bg-orange/25 blur-[120px]" />
-            <div className="animate-blob absolute right-0 top-1/3 h-[28rem] w-[28rem] rounded-full bg-chili/20 blur-[140px] [animation-delay:-5s]" />
-            <div className="animate-blob absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-corn/15 blur-[120px] [animation-delay:-9s]" />
-          </div>
-
-          <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 px-5 lg:grid-cols-2">
+        <section id="inicio" className="pt-28 pb-20 md:pt-36 md:pb-28">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
             <div>
-              <h1 className="animate-rise font-display text-5xl font-black leading-[0.95] tracking-tight [animation-delay:120ms] sm:text-7xl xl:text-8xl">
-                Los mejores <span className="text-gradient">elotes</span> de Mazatlán
+              <Eyebrow>Mazatlán, Sinaloa</Eyebrow>
+              <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
+                Los mejores elotes de Mazatlán.
               </h1>
-              <p className="animate-rise mt-6 max-w-lg text-lg font-light text-foreground/70 [animation-delay:240ms]">
-                El lugar donde se crean los tostielotes más antojables del puerto. Elote fresco,
-                queso, salsas y mucho sabor, preparado al momento en nuestras 19 sucursales.
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+                Tostielotes, elotes y esquites preparados al momento con elote fresco, queso y
+                salsas de la casa.
               </p>
 
-              <div className="animate-rise mt-9 flex flex-wrap gap-4 [animation-delay:360ms]">
+              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
                 <a
-                  href={WHATSAPP_DELIVERY}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-brand group inline-flex items-center gap-2 rounded-full px-7 py-4 font-bold text-black shadow-[0_10px_40px_-10px_var(--orange)] transition-transform duration-300 hover:scale-105"
+                  href="#eventos"
+                  className="inline-flex items-center gap-2.5 rounded-md bg-corn px-6 py-3.5 font-medium text-ink transition-colors hover:bg-corn-strong"
                 >
-                  <Icon name="whatsapp" />
-                  Pide a domicilio
-                  <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  Cotiza tu evento
                 </a>
                 <a
                   href="#sucursales"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-7 py-4 font-semibold transition-colors duration-300 hover:border-corn hover:text-corn"
+                  className="group inline-flex items-center gap-2 font-medium"
                 >
                   Ver sucursales
+                  <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </a>
               </div>
-
-              <dl className="animate-rise mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-white/10 pt-8 [animation-delay:480ms]">
-                {stats.map((s) => (
-                  <div key={s.label}>
-                    <dt className="flex h-9 items-center font-display text-3xl font-extrabold text-corn">{s.value}</dt>
-                    <dd className="mt-1 text-xs leading-snug text-foreground/55">{s.label}</dd>
-                  </div>
-                ))}
-              </dl>
             </div>
 
-            {/* Collage */}
-            <div className="relative mx-auto h-[460px] w-full max-w-md sm:h-[560px] lg:max-w-none">
-              <div
-                className="animate-float absolute left-[6%] top-[4%] w-[58%] overflow-hidden rounded-[2rem] border-4 border-white/10 shadow-2xl [--r:-6deg]"
-              >
-                <Image
-                  src="/images/tosti.jpeg"
-                  alt="Tostielote preparado con queso y salsa"
-                  width={620}
-                  height={716}
-                  preload
-                  className="aspect-[4/5] w-full object-cover"
-                />
-              </div>
-              <div
-                className="animate-float absolute bottom-[2%] right-[2%] w-[52%] overflow-hidden rounded-[2rem] border-4 border-white/10 shadow-2xl [--r:5deg] [animation-delay:-3s]"
-              >
-                <Image
-                  src="/images/tosti-2.jpeg"
-                  alt="Tostielote bañado en queso amarillo"
-                  width={520}
-                  height={693}
-                  preload
-                  className="aspect-[4/5] w-full object-cover"
-                />
-              </div>
-
-              {/* Rotating badge */}
-              <div className="absolute bottom-[18%] left-0 grid h-32 w-32 place-items-center sm:h-36 sm:w-36">
-                <svg viewBox="0 0 200 200" className="animate-spin-slow absolute inset-0 h-full w-full">
-                  <defs>
-                    <path id="circle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
-                  </defs>
-                  <circle cx="100" cy="100" r="98" fill="var(--corn)" />
-                  <text className="font-display" fill="#000" fontSize="19" fontWeight="800" letterSpacing="4">
-                    <textPath href="#circle" textLength="495" lengthAdjust="spacing">19 SUCURSALES • MAZATLÁN • </textPath>
-                  </text>
-                </svg>
-                <CornIcon className="relative h-12 w-12 text-black" />
-              </div>
-
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-surface">
               <Image
-                src="/images/tosti-logo.png"
-                alt=""
-                width={140}
-                height={140}
-                className="animate-float absolute right-[4%] top-0 h-28 w-28 drop-shadow-[0_10px_30px_rgba(247,148,29,0.5)] [--r:8deg] [animation-delay:-1.5s] sm:h-32 sm:w-32"
+                src="/images/tosti.jpeg"
+                alt="Tosti Ramen de Tostichatos"
+                fill
+                preload
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
               />
             </div>
           </div>
-        </section>
 
-        {/* MARQUEE */}
-        <div className="relative z-10 -my-4 -rotate-2 py-2">
-          <div className="bg-brand flex overflow-hidden py-4">
-            <div className="animate-marquee flex shrink-0 items-center gap-8 pr-8">
-              {[...marqueeWords, ...marqueeWords].map((w, i) => (
-                <span key={i} className="flex items-center gap-8 whitespace-nowrap font-display text-2xl font-black uppercase text-black sm:text-3xl">
-                  {w} <CornIcon className="h-7 w-7" />
-                </span>
+          <div className="mx-auto mt-16 max-w-6xl px-5 md:mt-24">
+            <dl className="grid grid-cols-1 border-y border-line sm:grid-cols-3">
+              {facts.map((f, i) => (
+                <div
+                  key={f.label}
+                  className={`py-6 sm:px-8 ${i > 0 ? "border-t border-line sm:border-t-0 sm:border-l" : "sm:pl-0"}`}
+                >
+                  <dt className="font-display text-2xl font-semibold tracking-tight">{f.value}</dt>
+                  <dd className="mt-1 text-sm text-muted">{f.label}</dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </div>
-        </div>
+        </section>
 
         {/* SCROLL SEQUENCE */}
         <ScrollSequence count={frames.count} basePath={frames.path} ext={frames.ext} />
 
-        {/* ANTOJOS */}
-        <section id="antojos" className="relative py-28">
-          <div className="mx-auto max-w-7xl px-5">
-            <Reveal className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        {/* MENÚ */}
+        <section id="menu" className="py-24 md:py-32">
+          <div className="mx-auto max-w-6xl px-5">
+            <Reveal className="mb-14 grid gap-6 md:grid-cols-2 md:items-end">
               <div>
-                <h2 className="max-w-xl font-display text-4xl font-black leading-tight sm:text-6xl">
-                  Preparados <span className="text-gradient">a tu manera</span>
+                <Eyebrow>Menú</Eyebrow>
+                <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+                  Preparados a tu manera
                 </h2>
               </div>
-              <p className="max-w-sm text-foreground/60">
+              <p className="max-w-md text-muted md:justify-self-end">
                 Granos dorados, queso derretido, salsas de la casa y ese toque picosito que ya
                 conoces. Cada uno se arma al momento.
               </p>
             </Reveal>
 
-            <div className="grid auto-rows-[260px] grid-cols-1 gap-4 sm:grid-cols-2 md:auto-rows-[280px] md:grid-cols-3">
-              {antojos.map((a, i) => (
-                <Reveal key={a.src} delay={i * 90} className={`${a.span} h-full`}>
-                  <figure className="group relative h-full overflow-hidden rounded-3xl">
-                    <Image
-                      src={a.src}
-                      alt={a.title}
-                      fill
-                      sizes="(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
-                    <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 p-6 transition-transform duration-500 group-hover:translate-y-0">
-                      <span className="mb-2 inline-block rounded-full bg-corn px-3 py-1 text-xs font-bold text-black">
-                        {a.tag}
-                      </span>
-                      <p className="font-display text-2xl font-bold">{a.title}</p>
+            <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-6">
+              {menu.map((m, i) => (
+                <Reveal
+                  key={m.src}
+                  delay={i * 60}
+                  className={m.big ? "col-span-2 md:col-span-3" : "col-span-1 last:col-span-2 md:col-span-2 md:last:col-span-2"}
+                >
+                  <figure>
+                    <div className={`relative overflow-hidden rounded-lg bg-surface ${m.big ? "aspect-[4/3]" : "aspect-square"}`}>
+                      <Image
+                        src={m.src}
+                        alt={m.title}
+                        fill
+                        sizes={m.big ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 33vw, 50vw"}
+                        className="object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-4">
+                      <p className="font-display text-lg font-semibold">{m.title}</p>
+                      <p className="mt-1 text-sm text-muted">{m.text}</p>
                     </figcaption>
                   </figure>
                 </Reveal>
@@ -267,11 +206,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* EXPERIENCE */}
-        <section className="relative py-20">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2">
-            <Reveal className="relative">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
+        {/* NOSOTROS */}
+        <section className="border-t border-line py-24 md:py-32">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2 lg:gap-20">
+            <Reveal>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-surface">
                 <Image
                   src="/images/tosti-clientes-2.jpeg"
                   alt="Clientes disfrutando en un puesto de Tostichatos de noche"
@@ -280,127 +219,87 @@ export default function Home() {
                   className="object-cover"
                 />
               </div>
-              <div className="animate-float absolute -bottom-10 -right-2 w-40 overflow-hidden rounded-3xl border-4 border-background shadow-2xl [--r:6deg] sm:w-52">
-                <Image
-                  src="/images/tosti-enjoy.jpeg"
-                  alt="Cliente disfrutando un tostielote"
-                  width={300}
-                  height={392}
-                  className="aspect-[3/4] w-full object-cover"
-                />
-              </div>
             </Reveal>
 
-            <Reveal delay={150}>
-              <h2 className="font-display text-4xl font-black leading-tight sm:text-5xl">
-                Más que un antojo, <span className="text-gradient">un clásico mazatleco</span>
+            <Reveal delay={100}>
+              <Eyebrow>Nosotros</Eyebrow>
+              <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+                Un clásico mazatleco
               </h2>
-              <p className="mt-6 text-lg font-light text-foreground/70">
+              <p className="mt-6 text-lg leading-relaxed text-muted">
                 De día o de noche, en el malecón o en tu colonia, siempre hay un Tostichatos cerca.
                 Familias, amigos y turistas se juntan por el mismo motivo: el sabor de siempre,
                 hecho con cariño.
               </p>
-              <div className="mt-8 flex items-center gap-4">
-                <div className="flex -space-x-3">
-                  {["/images/tosti-clientes.jpeg", "/images/tosti-5.jpeg", "/images/tosti-enjoy.jpeg"].map((src) => (
-                    <Image
-                      key={src}
-                      src={src}
-                      alt=""
-                      width={48}
-                      height={48}
-                      className="h-12 w-12 rounded-full border-2 border-background object-cover"
-                    />
-                  ))}
-                </div>
-                <p className="text-sm text-foreground/60">
-                  Síguenos en{" "}
-                  <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="font-semibold text-corn hover:underline">
-                    @tostichatos.mzt
-                  </a>
-                </p>
-              </div>
+              <a
+                href={INSTAGRAM}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-8 inline-flex items-center gap-2 font-medium"
+              >
+                Síguenos en Instagram
+                <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </a>
             </Reveal>
           </div>
         </section>
 
         {/* SUCURSALES */}
-        <section id="sucursales" className="relative py-28">
-          <div className="mx-auto max-w-7xl px-5">
-            <Reveal className="mb-12 text-center">
-              <h2 className="font-display text-4xl font-black leading-tight sm:text-6xl">
-                Siempre hay uno <span className="text-gradient">cerca de ti</span>
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-foreground/60">
-                19 sucursales de Tostichatos en Mazatlán, Sinaloa. Elige una para ver su ubicación en el mapa.
+        <section id="sucursales" className="border-t border-line py-24 md:py-32">
+          <div className="mx-auto max-w-6xl px-5">
+            <Reveal className="mb-12 grid gap-6 md:grid-cols-2 md:items-end">
+              <div>
+                <Eyebrow>Sucursales</Eyebrow>
+                <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+                  Siempre hay uno cerca
+                </h2>
+              </div>
+              <p className="max-w-md text-muted md:justify-self-end">
+                19 sucursales en Mazatlán. Abiertos {site.hoursText.toLowerCase()}
               </p>
-              <p className="mt-3 text-sm font-semibold text-corn">Abiertos {site.hoursText.toLowerCase()}</p>
             </Reveal>
-            <Reveal delay={150}>
+            <Reveal delay={100}>
               <Branches />
             </Reveal>
           </div>
         </section>
 
-        {/* EVENTOS + DOMICILIO */}
-        <section id="eventos" className="relative py-20">
-          <div className="mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-2">
-            <Reveal className="h-full">
-              <div className="bg-brand group relative h-full overflow-hidden rounded-[2rem] p-10 text-black">
-                <CornIcon className="pointer-events-none absolute -right-8 -top-6 h-48 w-48 opacity-15 transition-transform duration-700 group-hover:rotate-12 group-hover:scale-110" />
-                <p className="text-xs font-bold uppercase tracking-[0.2em]">Contrataciones</p>
-                <h3 className="mt-3 font-display text-4xl font-black leading-tight sm:text-5xl">
-                  Llevamos el carrito a tu evento
-                </h3>
-                <p className="mt-4 max-w-sm font-medium text-black/75">
-                  Bodas, cumpleaños, fiestas de empresa o reuniones. Tus invitados lo van a agradecer.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a
-                    href="tel:+526692121932"
-                    className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3.5 font-bold text-corn transition-transform duration-300 hover:scale-105"
-                  >
-                    <Icon name="phone" /> 669 212 1932
-                  </a>
-                  <a
-                    href={WHATSAPP_EVENTS}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border-2 border-black px-6 py-3 font-bold transition-colors duration-300 hover:bg-black hover:text-corn"
-                  >
-                    <Icon name="whatsapp" /> WhatsApp
-                  </a>
-                </div>
+        {/* EVENTOS */}
+        <section id="eventos" className="border-t border-line py-24 md:py-32">
+          <div className="mx-auto grid max-w-6xl gap-14 px-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+            <Reveal>
+              <Eyebrow>Eventos</Eyebrow>
+              <h2 className="mt-5 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+                Llevamos el carrito a tu evento
+              </h2>
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+                Bodas, cumpleaños, fiestas de empresa o reuniones. Llena el formulario y te
+                respondemos por WhatsApp para agendar.
+              </p>
+
+              <div className="mt-10 border-t border-line pt-8">
+                <p className="text-sm font-medium">Antes de agendar</p>
+                <ul className="mt-4 space-y-2.5 text-sm text-muted">
+                  {eventRules.map((rule) => (
+                    <li key={rule} className="flex gap-3">
+                      <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted" />
+                      {rule}
+                    </li>
+                  ))}
+                </ul>
               </div>
+
+              <p className="mt-8 text-sm text-muted">
+                ¿Prefieres llamar?{" "}
+                <a href="tel:+526692121932" className="font-medium text-foreground underline decoration-line underline-offset-4 hover:decoration-foreground">
+                  669 212 1932
+                </a>
+              </p>
             </Reveal>
 
-            <Reveal delay={150} className="h-full">
-              <div className="group relative h-full overflow-hidden rounded-[2rem] border border-white/10 bg-surface p-10">
-                <Image
-                  src="/images/tosti-5.jpeg"
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover opacity-25 transition-all duration-700 group-hover:scale-105 group-hover:opacity-35"
-                />
-                <div className="absolute inset-0 bg-gradient-to-br from-surface via-surface/80 to-transparent" />
-                <div className="relative">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-corn">Servicio a domicilio</p>
-                  <h3 className="mt-3 font-display text-4xl font-black leading-tight sm:text-5xl">
-                    Tu antojo, <br />hasta tu puerta
-                  </h3>
-                  <p className="mt-4 max-w-sm text-foreground/70">
-                    Mándanos mensaje por WhatsApp y te lo llevamos calientito.
-                  </p>
-                  <a
-                    href={WHATSAPP_DELIVERY}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 font-bold text-black transition-transform duration-300 hover:scale-105"
-                  >
-                    <Icon name="whatsapp" /> 669 235 1109
-                  </a>
-                </div>
+            <Reveal delay={100}>
+              <div className="rounded-lg border border-line bg-white/60 p-6 sm:p-8">
+                <EventForm />
               </div>
             </Reveal>
           </div>
@@ -408,50 +307,67 @@ export default function Home() {
       </main>
 
       {/* FOOTER */}
-      <footer id="contacto" className="relative mt-16 overflow-hidden border-t border-white/10 pt-20 pb-10">
-        <div className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[50rem] -translate-x-1/2 rounded-full bg-orange/15 blur-[120px]" />
-        <div className="relative mx-auto max-w-7xl px-5">
-          <Reveal className="flex flex-col items-center text-center">
-            <Image src="/images/tosti-logo.png" alt="Tostichatos" width={120} height={120} className="h-28 w-28" />
-            <p className="mt-6 max-w-3xl font-display text-4xl font-black leading-tight sm:text-6xl">
-              ¿Se te antojó? <span className="text-gradient">Ven por el tuyo.</span>
-            </p>
-            <div className="mt-10 flex gap-4">
-              {[
-                { href: INSTAGRAM, icon: "instagram" as const, label: "Instagram" },
-                { href: FACEBOOK, icon: "facebook" as const, label: "Facebook" },
-                { href: WHATSAPP_EVENTS, icon: "whatsapp" as const, label: "WhatsApp" },
-              ].map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="grid h-14 w-14 place-items-center rounded-full border border-white/15 transition-all duration-300 hover:-translate-y-1 hover:border-corn hover:bg-corn hover:text-black"
-                >
-                  <Icon name={s.icon} className="h-6 w-6" />
-                </a>
-              ))}
+      <footer id="contacto" className="bg-ink text-white">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:py-20">
+          <div>
+            <div className="flex items-center gap-2.5">
+              <Image src="/images/tosti-logo.png" alt="" width={44} height={44} className="h-11 w-11" />
+              <span className="font-display text-lg font-semibold">Tostichatos</span>
             </div>
-          </Reveal>
-
-          <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-foreground/50 sm:flex-row">
-            <p className="flex items-center gap-1.5">© Tostichatos Mazatlán. Hecho con <CornIcon className="h-4 w-4 text-corn" /></p>
-            <p>{site.hoursText} · Eventos: 669 212 1932 · Domicilio: 669 235 1109</p>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
+              El lugar donde se crean los mejores elotes de Mazatlán.
+            </p>
           </div>
+
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/40">Horario</p>
+            <p className="mt-4 text-sm text-white/80">Lunes a sábado</p>
+            <p className="text-sm text-white/80">4:30 – 9:30 p.m.</p>
+          </div>
+
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/40">Contacto</p>
+            <ul className="mt-4 space-y-2 text-sm text-white/80">
+              <li>
+                Eventos{" "}
+                <a href="tel:+526692121932" className="text-white hover:text-corn">669 212 1932</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/40">Síguenos</p>
+            <ul className="mt-4 space-y-2 text-sm">
+              {[
+                { href: INSTAGRAM, label: "Instagram" },
+                { href: FACEBOOK, label: "Facebook" },
+                { href: WHATSAPP_EVENTS, label: "WhatsApp" },
+              ].map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-corn">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-white/10">
+          <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-white/40">
+            © Tostichatos Mazatlán
+          </p>
         </div>
       </footer>
 
       {/* Floating WhatsApp */}
       <a
-        href={WHATSAPP_DELIVERY}
+        href={WHATSAPP_EVENTS}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Pedir por WhatsApp"
-        className="animate-pulse-ring fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-black shadow-xl transition-transform duration-300 hover:scale-110"
+        aria-label="Contactar por WhatsApp"
+        className="fixed bottom-5 right-5 z-40 grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105"
       >
-        <Icon name="whatsapp" className="h-7 w-7" />
+        <Icon name="whatsapp" className="h-6 w-6" />
       </a>
     </>
   );

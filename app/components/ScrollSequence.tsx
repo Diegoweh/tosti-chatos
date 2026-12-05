@@ -96,35 +96,35 @@ export default function ScrollSequence({ count, basePath, ext = ".webp" }: Scrol
   const ready = loaded >= Math.min(count, 12);
 
   return (
-    <section ref={sectionRef} className="relative h-[400vh]">
+    <section ref={sectionRef} className="relative h-[400vh] bg-black">
       <div className="sticky top-0 h-svh overflow-hidden">
         <canvas
           ref={canvasRef}
           className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
         />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,var(--background)_95%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-background/60 md:bg-gradient-to-r md:from-background/80 md:via-transparent md:to-background/80" />
-
         {captions.map((c, i) => {
           const next = captions[i + 1]?.at ?? 1.05;
           const visible = progress >= c.at && progress < next - 0.03;
           return (
             <div
               key={c.title}
-              className={`absolute inset-x-5 bottom-16 mx-auto max-w-md text-center md:max-w-xs lg:max-w-sm transition-all duration-700 md:inset-x-auto md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:text-left ${
-                i % 2 === 0 ? "md:left-[4%]" : "md:right-[4%]"
-              } ${visible ? "opacity-100" : "translate-y-6 opacity-0"}`}
+              className={`absolute inset-x-5 bottom-16 mx-auto max-w-md text-center text-white transition-all duration-500 md:inset-x-auto md:bottom-auto md:top-1/2 md:max-w-xs md:-translate-y-1/2 md:text-left lg:max-w-sm ${
+                i % 2 === 0 ? "md:left-[6%]" : "md:right-[6%]"
+              } ${visible ? "opacity-100" : "translate-y-3 opacity-0"}`}
             >
-              <p className="font-display text-4xl font-black leading-tight sm:text-5xl xl:text-6xl">
-                <span className="text-gradient">{c.title}</span>
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-corn">
+                {String(i + 1).padStart(2, "0")} / {String(captions.length).padStart(2, "0")}
               </p>
-              <p className="mt-3 text-lg text-foreground/75 [text-shadow:0_2px_16px_rgba(0,0,0,0.9)]">{c.text}</p>
+              <p className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl xl:text-5xl">
+                {c.title}
+              </p>
+              <p className="mt-3 text-base text-white/70 sm:text-lg">{c.text}</p>
             </div>
           );
         })}
 
-        <div className="absolute bottom-6 left-1/2 h-1 w-40 -translate-x-1/2 overflow-hidden rounded-full bg-white/10">
-          <div className="bg-brand h-full" style={{ width: `${progress * 100}%` }} />
+        <div className="absolute bottom-6 left-1/2 h-px w-40 -translate-x-1/2 bg-white/15">
+          <div className="h-full bg-white" style={{ width: `${progress * 100}%` }} />
         </div>
       </div>
     </section>
