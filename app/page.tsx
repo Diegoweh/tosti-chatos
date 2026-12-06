@@ -19,6 +19,12 @@ const menu = [
   { src: "/images/tosti-4.jpg", title: "Hecho al momento", text: "Elote fresco, recién desgranado.", big: false },
 ];
 
+const socials: { href: string; label: string; icon: IconName }[] = [
+  { href: INSTAGRAM, label: "Instagram", icon: "instagram" },
+  { href: FACEBOOK, label: "Facebook", icon: "facebook" },
+  { href: WHATSAPP_EVENTS, label: "WhatsApp", icon: "whatsapp" },
+];
+
 const eventRules = [
   "Eventos de 50 a 90 piezas duran 2 horas; de 100 piezas en adelante, 3 horas.",
   "Eventos después de las 8:00 p.m. duran 2 horas.",
@@ -33,7 +39,28 @@ const facts = [
   { value: "Eventos", label: "bodas, fiestas y empresas" },
 ];
 
-function Icon({ name, className = "h-4 w-4" }: { name: "whatsapp" | "arrow"; className?: string }) {
+type IconName = "whatsapp" | "arrow" | "instagram" | "facebook";
+
+function Icon({ name, className = "h-4 w-4" }: { name: IconName; className?: string }) {
+  if (name === "instagram") {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  if (name === "facebook") {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden>
+        <path
+          fill="currentColor"
+          d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.55V4.47A20 20 0 0 0 14.3 4.3c-2.24 0-3.8 1.37-3.8 3.88v2.32H8v3h2.5V21h3Z"
+        />
+      </svg>
+    );
+  }
   if (name === "whatsapp") {
     return (
       <svg viewBox="0 0 24 24" className={className} aria-hidden>
@@ -68,7 +95,7 @@ const jsonLd = {
   description: site.description,
   url: SITE_URL,
   logo: `${SITE_URL}/images/tosti-logo.png`,
-  image: `${SITE_URL}/opengraph-image.jpg`,
+  image: `${SITE_URL}/opengraph-image`,
   telephone: site.phoneEvents,
   servesCuisine: ["Mexicana", "Antojitos", "Elotes"],
   priceRange: "$",
@@ -337,15 +364,18 @@ export default function Home() {
 
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/40">Síguenos</p>
-            <ul className="mt-4 space-y-2 text-sm">
-              {[
-                { href: INSTAGRAM, label: "Instagram" },
-                { href: FACEBOOK, label: "Facebook" },
-                { href: WHATSAPP_EVENTS, label: "WhatsApp" },
-              ].map((s) => (
+            <ul className="mt-4 flex gap-3">
+              {socials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-corn">
-                    {s.label}
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    title={s.label}
+                    className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-corn hover:bg-corn hover:text-ink"
+                  >
+                    <Icon name={s.icon} className="h-4.5 w-4.5" />
                   </a>
                 </li>
               ))}
