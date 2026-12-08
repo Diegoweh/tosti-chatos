@@ -340,7 +340,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:py-20">
           <div>
             <div className="flex items-center gap-2.5">
-              <Image src="/images/tosti-logo.png" alt="" width={44} height={44} className="h-15 w-15" />
+              <Image src="/images/tosti-logo.png" alt="" width={44} height={44} className="h-17 w-17" />
               <span className="font-display text-lg font-semibold">Tostichatos</span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
