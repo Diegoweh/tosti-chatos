@@ -29,7 +29,7 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-20">
         <a href="#inicio" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <Image src="/images/tosti-logo.png" alt="" width={44} height={44} className="h-10 w-10 md:h-11 md:w-11" />
+          <Image src="/images/tosti-logo.png" alt="" width={44} height={44} className="h-13 w-13 md:h-15 md:w-15" />
           <span className="font-display text-lg font-semibold tracking-tight">Tostichatos</span>
         </a>
 

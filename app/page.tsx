@@ -4,6 +4,7 @@ import Reveal from "./components/Reveal";
 import Branches from "./components/Branches";
 import EventForm from "./components/EventForm";
 import ScrollSequence from "./components/ScrollSequence";
+import HeroVideo from "./components/HeroVideo";
 import frames from "../public/frames/tosti/manifest.json";
 import { SITE_URL, site } from "./lib/site";
 
@@ -12,10 +13,10 @@ const INSTAGRAM = "https://www.instagram.com/tostichatos.mzt";
 const FACEBOOK = "https://www.facebook.com/TostiChatosMzt";
 
 const menu = [
-  { src: "/images/tosti.jpeg", title: "Tosti Ramen", text: "Preparado con salsas de la casa.", big: true },
+  { src: "/images/fotos/caja-05.webp", title: "Tosti Ramen", text: "Preparado con salsas de la casa.", big: true },
   { src: "/images/tosti-2.jpeg", title: "Charola", text: "Bañada en queso amarillo, para compartir.", big: true },
   { src: "/images/tosti-6.jpg", title: "Tostielotes", text: "Elote y tostitos directo en la bolsa.", big: false },
-  { src: "/images/tosti-3.jpeg", title: "Chelote", text: "Elote preparado en vaso, capa por capa.", big: false },
+  { src: "/images/fotos/vaso-07.webp", title: "Chelote", text: "Elote preparado en vaso, capa por capa.", big: false },
   { src: "/images/tosti-4.jpg", title: "Hecho al momento", text: "Elote fresco, recién desgranado.", big: false },
 ];
 
@@ -130,48 +131,49 @@ export default function Home() {
 
       <main className="overflow-x-clip">
         {/* HERO */}
-        <section id="inicio" className="pt-28 pb-20 md:pt-36 md:pb-28">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-            <div>
-              <Eyebrow>Mazatlán, Sinaloa</Eyebrow>
-              <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
-                Los mejores elotes de Mazatlán.
-              </h1>
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
-                Tostielotes, elotes y esquites preparados al momento con elote fresco, queso y
-                salsas de la casa.
-              </p>
+        <section id="inicio" className="pb-20 md:pb-28">
+          <div className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink text-white">
+            <HeroVideo />
+            {/* Scrim: keeps the copy legible over any frame of the montage */}
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-linear-to-t from-black/85 via-black/45 to-black/25 md:bg-linear-to-r md:from-black/80 md:via-black/45 md:to-black/10"
+            />
 
-              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <a
-                  href="#eventos"
-                  className="inline-flex items-center gap-2.5 rounded-md bg-corn px-6 py-3.5 font-medium text-ink transition-colors hover:bg-corn-strong"
-                >
-                  Cotiza tu evento
-                </a>
-                <a
-                  href="#sucursales"
-                  className="group inline-flex items-center gap-2 font-medium"
-                >
-                  Ver sucursales
-                  <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </a>
+            <div className="relative mx-auto w-full max-w-6xl px-5 pt-28 pb-16 md:pt-36 md:pb-24">
+              <div className="max-w-2xl">
+                <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.18em] text-white/75">
+                  <span aria-hidden className="h-px w-6 bg-corn" />
+                  Mazatlán, Sinaloa
+                </p>
+                <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
+                  Los mejores elotes de Mazatlán.
+                </h1>
+                <p className="mt-6 max-w-md text-lg leading-relaxed text-white/80">
+                  Tostielotes, elotes y esquites preparados al momento con elote fresco, queso y
+                  salsas de la casa.
+                </p>
+
+                <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+                  <a
+                    href="#eventos"
+                    className="inline-flex items-center gap-2.5 rounded-md bg-corn px-6 py-3.5 font-medium text-ink transition-colors hover:bg-corn-strong"
+                  >
+                    Cotiza tu evento
+                  </a>
+                  <a
+                    href="#sucursales"
+                    className="group inline-flex items-center gap-2 font-medium text-white"
+                  >
+                    Ver sucursales
+                    <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </a>
+                </div>
               </div>
-            </div>
-
-            <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-surface">
-              <Image
-                src="/images/tosti.jpeg"
-                alt="Tosti Ramen de Tostichatos"
-                fill
-                preload
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
             </div>
           </div>
 
-          <div className="mx-auto mt-16 max-w-6xl px-5 md:mt-24">
+          <div className="mx-auto mt-16 max-w-6xl px-5 md:mt-20">
             <dl className="grid grid-cols-1 border-y border-line sm:grid-cols-3">
               {facts.map((f, i) => (
                 <div
@@ -338,7 +340,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:py-20">
           <div>
             <div className="flex items-center gap-2.5">
-              <Image src="/images/tosti-logo.png" alt="" width={44} height={44} className="h-11 w-11" />
+              <Image src="/images/tosti-logo.png" alt="" width={44} height={44} className="h-15 w-15" />
               <span className="font-display text-lg font-semibold">Tostichatos</span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
